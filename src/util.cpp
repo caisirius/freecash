@@ -824,7 +824,7 @@ void ClearDatadirCache() {
 
 fs::path GetConfigFile(const std::string &confPath) {
     fs::path pathConfigFile(confPath);
-    if (!pathConfigFile.is_complete()) {
+    if (!pathConfigFile.is_absolute()) {
         pathConfigFile = GetDataDir(false) / pathConfigFile;
     }
 
@@ -926,7 +926,7 @@ std::string ArgsManager::GetChainName() const {
 #ifndef WIN32
 fs::path GetPidFile() {
     fs::path pathPidFile(gArgs.GetArg("-pid", BITCOIN_PID_FILENAME));
-    if (!pathPidFile.is_complete()) {
+    if (!pathPidFile.is_absolute()) {
         pathPidFile = GetDataDir() / pathPidFile;
     }
     return pathPidFile;
